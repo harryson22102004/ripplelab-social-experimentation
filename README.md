@@ -14,6 +14,7 @@ Python 3.11 or newer. The core simulator uses only the standard library.
 
 ```bash
 python -m ripplelab.study --users 600 --communities 12 --repetitions 100 --seed 42 --output artifacts
+python -m unittest discover -s tests -v
 ```
 
 Two files are written:
@@ -27,7 +28,12 @@ A smaller run is useful while exploring:
 python -m ripplelab.study --users 120 --communities 6 --repetitions 10 --seed 7 --output scratch
 ```
 
-Run the test suite with `python -m unittest discover -s tests -v`.
+For the optional dashboard:
+
+```bash
+pip install -e ".[dashboard]"
+streamlit run ripplelab/dashboard.py
+```
 
 ## What is modelled
 
@@ -62,6 +68,7 @@ ripplelab/
   engine.py       graph generation, assignment and potential-outcome simulation
   analysis.py     experiment contrasts and exposure diagnostics
   study.py        repeated study runner and report writer
+  dashboard.py    optional local view of completed studies
 tests/
   test_network.py
   test_analysis.py
